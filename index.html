@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lu Baez – Indumentaria Femenina | Mendoza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFFFF;
+    --beige: #E8DDD0;
+    --beige-mid: #C9B9A8;
+    --taupe: #9C8B7A;
+    --charcoal: #2A2420;
+    --black: #111010;
+    --rose: #C4937A;
+    --rose-light: #E8C4B0;
+    --gold: #B8975A;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--charcoal);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid var(--charcoal);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 24px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(250,247,242,0.95);
+    backdrop-filter: blur(12px);
+    padding: 16px 60px;
+    box-shadow: 0 1px 0 var(--beige);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; color: var(--rose); }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--charcoal);
+    color: var(--cream) !important;
+    opacity: 1 !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--rose) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 5vw, 80px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--taupe);
+    max-width: 400px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+  .hero-stars {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.85s forwards;
+  }
+  .stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; }
+  .stars-text { font-size: 12px; color: var(--taupe); letter-spacing: 0.05em; }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+  .btn-primary {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 16px 36px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--charcoal);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--rose); border-color: var(--rose); }
+  .btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    padding: 16px 36px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--beige-mid);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .btn-outline:hover { border-color: var(--charcoal); }
+  .btn-outline svg { width: 18px; fill: #25D366; }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-wrapper {
+    width: 100%; height: 100%;
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.4s forwards;
+  }
+  .hero-img-bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #E8DDD0 0%, #C9B9A8 40%, #9C8B7A 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Decorative fashion illustration shapes */
+  .fashion-shape {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .shape-1 {
+    width: 280px; height: 420px;
+    background: linear-gradient(180deg, #FAF7F2 0%, #E8DDD0 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+  .shape-2 {
+    width: 200px; height: 200px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    top: 20%; right: 15%;
+  }
+  .shape-3 {
+    width: 120px; height: 120px;
+    background: var(--rose);
+    opacity: 0.2;
+    bottom: 20%; left: 10%;
+    border-radius: 50%;
+  }
+
+  /* Floating model placeholder with elegant SVG */
+  .model-illustration {
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+  .model-placeholder {
+    width: 240px;
+    height: 400px;
+    background: linear-gradient(180deg, #FAF7F2 0%, #E8C4B0 100%);
+    border-radius: 120px 120px 60px 60px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(42,36,32,0.2);
+  }
+  .model-placeholder::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 80px;
+    background: #E8C4B0;
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(196,147,122,0.3);
+  }
+  .collection-tag {
+    position: absolute;
+    background: var(--cream);
+    padding: 12px 20px;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(42,36,32,0.1);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .tag-1 { bottom: 20%; right: -10%; }
+  .tag-2 { top: 30%; left: -10%; }
+  .tag-label { color: var(--taupe); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .tag-value { color: var(--charcoal); font-weight: 500; margin-top: 2px; }
+
+  .hero-decor-line {
+    position: absolute;
+    bottom: 60px; left: 60px;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+  }
+  .decor-line { width: 40px; height: 1px; background: var(--beige-mid); }
+  .decor-text { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); }
+
+  /* ABOUT */
+  .about {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--warm-white);
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .about-img-block {
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .about-img-block:first-child {
+    grid-row: span 2;
+  }
+  .img-placeholder {
+    width: 100%; height: 100%;
+    min-height: 200px;
+    background: linear-gradient(135deg, var(--beige) 0%, var(--beige-mid) 100%);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .img-placeholder::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80px; height: 80px;
+    background: var(--rose-light);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  .img-placeholder.tall { min-height: 420px; }
+  .img-placeholder.dark {
+    background: linear-gradient(135deg, var(--charcoal) 0%, #4A3C35 100%);
+  }
+  .img-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--taupe); position: relative; z-index: 1;
+  }
+  .img-label.light { color: var(--beige); }
+
+  .about-badge {
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 90px; height: 90px;
+    background: var(--charcoal);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--cream);
+    z-index: 10;
+    box-shadow: 0 8px 24px rgba(42,36,32,0.3);
+  }
+  .badge-num {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .badge-txt { font-size: 9px; letter-spacing: 0.1em; text-align: center; opacity: 0.7; }
+
+  .about-content { padding-left: 20px; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 3.5vw, 56px);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 28px;
+    color: var(--black);
+  }
+  .section-title em { font-style: italic; }
+  .about-text {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--taupe);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .pillar {
+    padding: 20px;
+    border: 1px solid var(--beige);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+  .pillar:hover {
+    border-color: var(--rose);
+    transform: translateY(-2px);
+  }
+  .pillar-icon { font-size: 20px; margin-bottom: 8px; }
+  .pillar-title { font-size: 13px; font-weight: 500; color: var(--charcoal); margin-bottom: 4px; }
+  .pillar-text { font-size: 12px; color: var(--taupe); line-height: 1.6; }
+
+  /* COLLECTIONS */
+  .collections {
+    padding: 120px 60px;
+    background: var(--cream);
+  }
+  .collections-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .collection-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    group: true;
+  }
+  .collection-card:first-child {
+    grid-row: span 2;
+  }
+  .card-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    display: flex; align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+  }
+  .collection-card:first-child .card-img {
+    aspect-ratio: unset;
+    height: 100%;
+    min-height: 600px;
+  }
+  .collection-card:hover .card-img { transform: scale(1.03); }
+  .card-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(17,16,16,0.7) 100%);
+    z-index: 1;
+  }
+  .card-bg { position: absolute; inset: 0; }
+  .bg-1 { background: linear-gradient(135deg, #D4C4B5 0%, #B8A898 50%, #9C8B7A 100%); }
+  .bg-2 { background: linear-gradient(135deg, #E8D5C8 0%, #C4937A 100%); }
+  .bg-3 { background: linear-gradient(135deg, #2A2420 0%, #4A3C35 100%); }
+  .bg-4 { background: linear-gradient(135deg, #C9B9A8 0%, #9C8B7A 100%); }
+  .bg-5 { background: linear-gradient(135deg, #E8DDD0 0%, #D4C4B5 100%); }
+
+  .card-content {
+    position: relative; z-index: 2;
+    padding: 28px;
+    width: 100%;
+  }
+  .card-cat {
+    font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: rgba(255,255,255,0.7);
+    margin-bottom: 6px;
+  }
+  .card-name {
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 300;
+    color: white; line-height: 1.2;
+  }
+  .card-arrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 12px;
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.8);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .collection-card:hover .card-arrow { opacity: 1; }
+
+  /* WHY US */
+  .why {
+    padding: 120px 60px;
+    background: var(--charcoal);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .why::before {
+    content: 'LU BAEZ';
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: var(--font-display);
+    font-size: 200px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    letter-spacing: 0.1em;
+    pointer-events: none;
+  }
+  .why-header { text-align: center; margin-bottom: 80px; position: relative; }
+  .why .section-label { color: var(--rose-light); }
+  .why .section-title { color: var(--cream); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    position: relative;
+  }
+  .why-item {
+    padding: 48px 40px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-item::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--rose);
+    transition: width 0.4s ease;
+  }
+  .why-item:hover::before { width: 100%; }
+  .why-item:hover { background: rgba(255,255,255,0.03); }
+  .why-num {
+    font-family: var(--font-display);
+    font-size: 48px; font-weight: 300;
+    color: var(--rose); opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .why-icon { font-size: 28px; margin-bottom: 16px; }
+  .why-title {
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .why-text { font-size: 13px; line-height: 1.8; color: rgba(250,247,242,0.5); font-weight: 300; }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 120px 60px;
+    background: var(--warm-white);
+    position: relative;
+  }
+  .testimonials-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 64px;
+  }
+  .rating-block { text-align: right; }
+  .rating-num {
+    font-family: var(--font-display);
+    font-size: 72px; font-weight: 300;
+    color: var(--charcoal); line-height: 1;
+  }
+  .rating-stars { color: var(--gold); font-size: 20px; letter-spacing: 3px; }
+  .rating-sub { font-size: 12px; color: var(--taupe); letter-spacing: 0.05em; margin-top: 4px; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testimonial-card {
+    padding: 36px;
+    border: 1px solid var(--beige);
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.3s ease;
+    background: var(--cream);
+  }
+  .testimonial-card:hover {
+    box-shadow: 0 16px 48px rgba(42,36,32,0.08);
+    transform: translateY(-4px);
+  }
+  .testimonial-card.featured {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+  }
+  .t-quote {
+    font-family: var(--font-display);
+    font-size: 48px; font-weight: 300;
+    color: var(--rose);
+    line-height: 0.5;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .t-text {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--charcoal);
+    margin-bottom: 24px;
+  }
+  .testimonial-card.featured .t-text { color: var(--cream); }
+  .t-stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; margin-bottom: 16px; }
+  .t-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .t-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 16px; font-style: italic;
+    color: var(--taupe);
+    flex-shrink: 0;
+  }
+  .testimonial-card.featured .t-avatar { background: rgba(255,255,255,0.1); color: var(--cream); }
+  .t-name { font-size: 13px; font-weight: 500; color: var(--charcoal); }
+  .testimonial-card.featured .t-name { color: var(--cream); }
+  .t-verified { font-size: 11px; color: var(--taupe); }
+  .testimonial-card.featured .t-verified { color: rgba(250,247,242,0.5); }
+
+  /* GALLERY */
+  .gallery {
+    padding: 0;
+    overflow: hidden;
+  }
+  .gallery-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 400px;
+  }
+  .gallery-cell {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-cell-inner {
+    width: 100%; height: 100%;
+    transition: transform 0.6s ease;
+  }
+  .gallery-cell:hover .gallery-cell-inner { transform: scale(1.05); }
+  .gc-1 { background: linear-gradient(160deg, #D4C4B5, #B8A898); }
+  .gc-2 { background: linear-gradient(160deg, #E8C4B0, #C4937A); }
+  .gc-3 { background: linear-gradient(160deg, #2A2420, #4A3C35); }
+  .gc-4 { background: linear-gradient(160deg, #C9B9A8, #9C8B7A); }
+  .gc-5 { background: linear-gradient(160deg, #E8DDD0, #C9B9A8); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(42,36,32,0);
+    transition: background 0.3s ease;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-cell:hover .gallery-overlay { background: rgba(42,36,32,0.3); }
+  .gallery-plus {
+    color: white; font-size: 32px;
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .gallery-cell:hover .gallery-plus { opacity: 1; }
+
+  /* CTA */
+  .cta {
+    padding: 160px 60px;
+    text-align: center;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--rose-light) 0%, transparent 70%);
+    opacity: 0.2;
+  }
+  .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .cta-label {
+    font-size: 11px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 24px;
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 5vw, 80px);
+    font-weight: 300; line-height: 1.1;
+    color: var(--black); margin-bottom: 24px;
+  }
+  .cta-title em { font-style: italic; color: var(--rose); }
+  .cta-sub {
+    font-size: 15px; color: var(--taupe);
+    font-weight: 300; line-height: 1.8;
+    margin-bottom: 48px;
+  }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-rose {
+    background: var(--rose);
+    color: white;
+    padding: 18px 44px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    border: 1px solid var(--rose);
+  }
+  .btn-rose:hover { background: var(--charcoal); border-color: var(--charcoal); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: var(--cream);
+    padding: 80px 60px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 40px;
+  }
+  .footer-brand .nav-logo { display: block; margin-bottom: 20px; color: var(--cream); }
+  .footer-brand p {
+    font-size: 13px; line-height: 1.8;
+    color: rgba(250,247,242,0.4); font-weight: 300;
+  }
+  .footer-socials {
+    display: flex; gap: 12px; margin-top: 28px;
+  }
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; text-decoration: none;
+    transition: all 0.3s ease;
+    color: rgba(250,247,242,0.6);
+  }
+  .social-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    font-size: 13px; color: rgba(250,247,242,0.5);
+    margin-bottom: 10px; font-weight: 300;
+    line-height: 1.6;
+  }
+  .footer-col a {
+    color: rgba(250,247,242,0.5);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--rose); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; color: rgba(250,247,242,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  /* WhatsApp Float */
+  .wa-float {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    z-index: 500;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: pulse 2.5s ease infinite;
+  }
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 32px rgba(37,211,102,0.5);
+  }
+  .wa-float svg { width: 28px; fill: white; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 8px 40px rgba(37,211,102,0.7); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { height: 400px; }
+    .about { grid-template-columns: 1fr; padding: 80px 24px; }
+    .about-content { padding-left: 0; }
+    .about-pillars { grid-template-columns: 1fr 1fr; }
+    .collections { padding: 80px 24px; }
+    .collections-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .collection-card:first-child { grid-row: auto; grid-column: span 2; }
+    .why { padding: 80px 24px; }
+    .why-grid { grid-template-columns: 1fr; gap: 0; }
+    .testimonials { padding: 80px 24px; }
+    .testimonials-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .gallery-strip { grid-template-columns: repeat(3, 1fr); height: 260px; }
+    .gallery-cell:nth-child(4),
+    .gallery-cell:nth-child(5) { display: none; }
+    .cta { padding: 100px 24px; }
+    .cta::before { width: 300px; height: 300px; }
+    footer { padding: 60px 24px 32px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-brand { grid-column: span 2; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Lu <span>Baez</span></a>
+  <ul class="nav-links">
+    <li><a href="#nosotras">Nosotras</a></li>
+    <li><a href="#colecciones">Colecciones</a></li>
+    <li><a href="#testimonios">Reseñas</a></li>
+    <li><a href="https://wa.me/549XXXXXXXXXX" target="_blank" class="nav-cta">WhatsApp</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">✦ Indumentaria femenina · Mendoza</p>
+    <h1 class="hero-title">
+      Encontrá el outfit<br>
+      <em>perfecto</em> para<br>
+      cada ocasión
+    </h1>
+    <p class="hero-sub">
+      Tienda de moda femenina en Mendoza con más de 600 clientas felices. Atención personalizada, tendencias únicas y prendas que te hacen sentir increíble.
+    </p>
+    <div class="hero-stars">
+      <span class="stars">★★★★★</span>
+      <span class="stars-text">4.8 · Más de 600 reseñas en Google</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#colecciones" class="btn-primary">Ver colección</a>
+      <a href="https://wa.me/549XXXXXXXXXX" target="_blank" class="btn-outline">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escribirnos
+      </a>
+    </div>
+    <div class="hero-decor-line">
+      <span class="decor-line"></span>
+      <span class="decor-text">Colección actual</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-wrapper">
+      <div class="hero-img-bg">
+        <div class="shape-1"></div>
+        <div class="shape-2 fashion-shape"></div>
+        <div class="shape-3 fashion-shape"></div>
+        <div class="model-illustration">
+          <div class="model-placeholder"></div>
+          <div class="collection-tag tag-1">
+            <div class="tag-label">Tendencia</div>
+            <div class="tag-value">Vestidos de noche</div>
+          </div>
+          <div class="collection-tag tag-2">
+            <div class="tag-label">Nuevo ingreso</div>
+            <div class="tag-value">Conjuntos primavera</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotras">
+  <div class="about-visual reveal">
+    <div class="about-img-grid">
+      <div class="about-img-block">
+        <div class="img-placeholder tall">
+          <span class="img-label">Lu Baez · Local</span>
+        </div>
+      </div>
+      <div class="about-img-block">
+        <div class="img-placeholder dark">
+          <span class="img-label light">Colección</span>
+        </div>
+      </div>
+      <div class="about-img-block">
+        <div class="img-placeholder">
+          <span class="img-label">Asesoramiento</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-badge">
+      <span class="badge-num">4.8★</span>
+      <span class="badge-txt">Google Reviews</span>
+    </div>
+  </div>
+
+  <div class="about-content reveal">
+    <p class="section-label">✦ Nuestra historia</p>
+    <h2 class="section-title">Moda con alma,<br><em>estilo con corazón</em></h2>
+    <p class="about-text">
+      Lu Baez nació con una misión simple pero poderosa: ayudar a cada mujer a encontrar el outfit que la haga sentir segura, bella y auténtica. Lo que empezó como una pequeña tienda se convirtió en el lugar favorito de cientos de mujeres en Mendoza.
+    </p>
+    <p class="about-text">
+      Lu, Lola, Isabella y todo el equipo están para eso: escucharte, conocer tu estilo y encontrar juntas la prenda perfecta. Acá no vas a encontrar solo ropa — vas a encontrar una experiencia.
+    </p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">👗</div>
+        <div class="pillar-title">Gran variedad</div>
+        <div class="pillar-text">Para eventos, fiestas, casamientos y el día a día</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">✨</div>
+        <div class="pillar-title">Todos los talles</div>
+        <div class="pillar-text">Ropa para cada cuerpo, porque la moda es para todas</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">💬</div>
+        <div class="pillar-title">Asesoramiento</div>
+        <div class="pillar-text">Te ayudamos a encontrar tu outfit perfecto</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">💎</div>
+        <div class="pillar-title">Calidad y precio</div>
+        <div class="pillar-text">Prendas únicas a precios accesibles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="colecciones">
+  <div class="collections-header reveal">
+    <p class="section-label">✦ Lo que tenemos para vos</p>
+    <h2 class="section-title">Nuestra <em>colección</em></h2>
+  </div>
+  <div class="collections-grid">
+    <div class="collection-card reveal">
+      <div class="card-img">
+        <div class="card-bg bg-1"></div>
+        <div class="card-gradient"></div>
+        <div class="card-content">
+          <div class="card-cat">Destacado</div>
+          <div class="card-name">Vestidos<br>para eventos</div>
+          <span class="card-arrow">Ver más →</span>
+        </div>
+      </div>
+    </div>
+    <div class="collection-card reveal">
+      <div class="card-img">
+        <div class="card-bg bg-2"></div>
+        <div class="card-gradient"></div>
+        <div class="card-content">
+          <div class="card-cat">Nueva colección</div>
+          <div class="card-name">Outfits elegantes</div>
+          <span class="card-arrow">Ver más →</span>
+        </div>
+      </div>
+    </div>
+    <div class="collection-card reveal">
+      <div class="card-img">
+        <div class="card-bg bg-3"></div>
+        <div class="card-gradient"></div>
+        <div class="card-content">
+          <div class="card-cat">Tendencia</div>
+          <div class="card-name">Moda casual</div>
+          <span class="card-arrow">Ver más →</span>
+        </div>
+      </div>
+    </div>
+    <div class="collection-card reveal">
+      <div class="card-img">
+        <div class="card-bg bg-4"></div>
+        <div class="card-gradient"></div>
+        <div class="card-content">
+          <div class="card-cat">Imperdible</div>
+          <div class="card-name">Conjuntos</div>
+          <span class="card-arrow">Ver más →</span>
+        </div>
+      </div>
+    </div>
+    <div class="collection-card reveal">
+      <div class="card-img">
+        <div class="card-bg bg-5"></div>
+        <div class="card-gradient"></div>
+        <div class="card-content">
+          <div class="card-cat">Recién llegado</div>
+          <div class="card-name">Nuevas tendencias</div>
+          <span class="card-arrow">Ver más →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-header reveal">
+    <p class="section-label">✦ Por qué elegirnos</p>
+    <h2 class="section-title" style="color:var(--cream)">Lo que nos hace <em>diferentes</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-num">01</div>
+      <div class="why-icon">🤝</div>
+      <div class="why-title">Atención personalizada</div>
+      <div class="why-text">Cada clienta es única. Te escuchamos y te asesoramos para encontrar exactamente lo que buscás.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">02</div>
+      <div class="why-icon">✨</div>
+      <div class="why-title">Asesoramiento de moda</div>
+      <div class="why-text">Nuestro equipo está al día con las últimas tendencias para ayudarte a armar el look perfecto.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">03</div>
+      <div class="why-icon">👗</div>
+      <div class="why-title">Gran variedad de talles</div>
+      <div class="why-text">Creemos que la moda es para todos los cuerpos. Encontrá tu talle y sentite increíble.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">04</div>
+      <div class="why-icon">💎</div>
+      <div class="why-title">Prendas únicas</div>
+      <div class="why-text">Selección cuidada de prendas elegantes y de calidad que no encontrás en cualquier lado.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">05</div>
+      <div class="why-icon">💰</div>
+      <div class="why-title">Calidad y precio</div>
+      <div class="why-text">Moda de calidad a precios accesibles. Porque verse bien no tiene que costar una fortuna.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">06</div>
+      <div class="why-icon">🏆</div>
+      <div class="why-title">4.8 estrellas</div>
+      <div class="why-text">Más de 600 reseñas positivas en Google avalan nuestra trayectoria y el amor de nuestras clientas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonios">
+  <div class="testimonials-header">
+    <div class="reveal">
+      <p class="section-label">✦ Lo que dicen ellas</p>
+      <h2 class="section-title">Clientas que<br><em>nos eligen</em></h2>
+    </div>
+    <div class="rating-block reveal">
+      <div class="rating-num">4.8</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-sub">+600 reseñas · Google</div>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card featured reveal">
+      <span class="t-quote">"</span>
+      <p class="t-text">Excelente atención, las chicas son divinas y la ropa hermosa. Siempre encuentro lo que busco y más.</p>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-author">
+        <div class="t-avatar">M</div>
+        <div>
+          <div class="t-name">María L.</div>
+          <div class="t-verified">✓ Clienta verificada · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <span class="t-quote">"</span>
+      <p class="t-text">Siempre encuentro el outfit perfecto para mis eventos. La variedad es increíble y los precios son muy accesibles.</p>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-author">
+        <div class="t-avatar">S</div>
+        <div>
+          <div class="t-name">Sofía R.</div>
+          <div class="t-verified">✓ Clienta verificada · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <span class="t-quote">"</span>
+      <p class="t-text">Te asesoran en todo momento, super recomendado. Me ayudaron a encontrar el vestido ideal para el casamiento de mi hermana.</p>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-author">
+        <div class="t-avatar">V</div>
+        <div>
+          <div class="t-name">Valentina G.</div>
+          <div class="t-verified">✓ Clienta verificada · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <span class="t-quote">"</span>
+      <p class="t-text">La variedad y la calidad de la ropa es increíble. El local es precioso y las chicas tienen muchísima paciencia.</p>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-author">
+        <div class="t-avatar">C</div>
+        <div>
+          <div class="t-name">Carolina M.</div>
+          <div class="t-verified">✓ Clienta verificada · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <span class="t-quote">"</span>
+      <p class="t-text">Un lugar único en Mendoza. Fui a buscar un vestido para una fiesta y salí con tres outfits. ¡No me arrepiento nada!</p>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-author">
+        <div class="t-avatar">A</div>
+        <div>
+          <div class="t-name">Agustina P.</div>
+          <div class="t-verified">✓ Clienta verificada · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <span class="t-quote">"</span>
+      <p class="t-text">Lu y Lola son geniales. Te hacen sentir cómoda desde el primer momento y tienen un ojo increíble para la moda.</p>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-author">
+        <div class="t-avatar">F</div>
+        <div>
+          <div class="t-name">Florencia B.</div>
+          <div class="t-verified">✓ Clienta verificada · Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="gallery-strip">
+    <div class="gallery-cell">
+      <div class="gallery-cell-inner gc-1"></div>
+      <div class="gallery-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+    <div class="gallery-cell">
+      <div class="gallery-cell-inner gc-2"></div>
+      <div class="gallery-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+    <div class="gallery-cell">
+      <div class="gallery-cell-inner gc-3"></div>
+      <div class="gallery-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+    <div class="gallery-cell">
+      <div class="gallery-cell-inner gc-4"></div>
+      <div class="gallery-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+    <div class="gallery-cell">
+      <div class="gallery-cell-inner gc-5"></div>
+      <div class="gallery-overlay"><span class="gallery-plus">+</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-inner">
+    <p class="cta-label reveal">✦ Tu próximo outfit te espera</p>
+    <h2 class="cta-title reveal">Descubrí tu próximo<br><em>outfit favorito</em></h2>
+    <p class="cta-sub reveal">
+      Visitanos en Mendoza o escribinos por WhatsApp.<br>
+      Estamos para ayudarte a encontrar exactamente lo que buscás.
+    </p>
+    <div class="cta-btns reveal">
+      <a href="https://maps.google.com" target="_blank" class="btn-primary">📍 Ir al local</a>
+      <a href="https://wa.me/549XXXXXXXXXX" target="_blank" class="btn-rose">
+        💬 Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Lu <span>Baez</span></a>
+      <p>Tienda de indumentaria femenina en Mendoza. Moda, elegancia y atención personalizada para ayudarte a encontrar el outfit perfecto.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📷</a>
+        <a href="#" class="social-btn">📘</a>
+        <a href="https://wa.me/549XXXXXXXXXX" class="social-btn">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Colecciones</h4>
+      <ul>
+        <li>Vestidos para eventos</li>
+        <li>Outfits elegantes</li>
+        <li>Moda casual</li>
+        <li>Conjuntos</li>
+        <li>Nuevas tendencias</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horarios</h4>
+      <ul>
+        <li>Lun – Vie: 9:30 – 20:00</li>
+        <li>Sábados: 9:30 – 14:00</li>
+        <li>Domingos: cerrado</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/549XXXXXXXXXX">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li>Mendoza, Argentina</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Lu Baez · Todos los derechos reservados</span>
+    <span>Hecho con ♥ en Mendoza</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/549XXXXXXXXXX" target="_blank" class="wa-float" title="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 16 + 'px';
+    ring.style.top = ry - 16 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.transform = 'scale(1.8)'; ring.style.opacity = '0.3'; });
+    el.addEventListener('mouseleave', () => { ring.style.transform = 'scale(1)'; ring.style.opacity = '0.5'; });
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
